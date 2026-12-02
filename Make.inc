@@ -1,1 +1,1 @@
-TARGET=../psblas-maint-3.9.0
+TARGET=../psblas-3.9
