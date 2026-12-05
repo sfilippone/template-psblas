@@ -6,7 +6,7 @@ UTIL_MODS =
 MODULES=$(BASIC_MODS) $(UTIL_MODS)
 
 SRC=X_mat_dist_impl.p90 X_mat_dist_mod.p90 X_renum_mod.p90 X_renum_impl.P90 
-IMMSRC=X_mmio_impl.p90 X_mmio_mod.P90
+IMMSRC=X_mmio_impl.P90 X_mmio_mod.P90
 
 
 FSRC1=$(patsubst %.p90, %.f90, $(subst X, psb_$(ARITH), $(filter %.p90, $(SRC))))
