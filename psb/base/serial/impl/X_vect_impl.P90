@@ -648,6 +648,23 @@ contains
     if(allocated(x%v) .and. allocated(y%v)) res = x%v%dot(n, y%v)
   end function @X@_vect_dot_v
 
+  module subroutine @X@_vect_dot3v(n, x, y1, y2, res, y3)
+    implicit none
+    integer(psb_ipk_), intent(in)         :: n
+    class(psb_@X@_vect_type), intent(inout) :: x, y1, y2
+    @TYPE@(@FKIND@), intent(out)           :: res(:)
+    class(psb_@X@_vect_type), intent(inout), optional :: y3
+
+    res = @XZERO@
+    if(.not.(allocated(x%v) .and. allocated(y1%v) .and. allocated(y2%v))) return
+    if(present(y3)) then
+      if(.not. allocated(y3%v)) return
+      call x%v%dot3v(n, y1%v, y2%v, res, y3%v)
+    else
+      call x%v%dot3v(n, y1%v, y2%v, res)
+    end if
+  end subroutine @X@_vect_dot3v
+
   module function @X@_vect_dot_a(n, x, y) result(res)
     implicit none
     integer(psb_ipk_), intent(in)         :: n
