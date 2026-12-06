@@ -463,15 +463,12 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_zero(x)
-      use psi_serial_mod
       class(psb_@X@_vect_type), intent(inout) :: x
     end subroutine @X@_vect_zero
   end interface
 
   interface 
     module subroutine @X@_vect_asb(n, x, info, scratch)
-      use psi_serial_mod
-      use psb_realloc_mod
       integer(psb_ipk_), intent(in)         :: n
       class(psb_@X@_vect_type), intent(inout) :: x
       integer(psb_ipk_), intent(out)        :: info
@@ -481,7 +478,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_gthab(n, idx, alpha, x, beta, y)
-      use psi_serial_mod
       integer(psb_mpk_) :: n
       integer(psb_ipk_) :: idx(:)
       @TYPE@(@FKIND@)    :: alpha, beta, y(:)
@@ -491,7 +487,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_gthzv(n, idx, x, y)
-      use psi_serial_mod
       integer(psb_mpk_)       :: n
       integer(psb_ipk_)       :: idx(:)
       class(psb_@X@_vect_type)  :: x
@@ -501,7 +496,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_sctb(n, idx, x, beta, y)
-      use psi_serial_mod
       integer(psb_mpk_)       :: n
       integer(psb_ipk_)       :: idx(:)
       @TYPE@(@FKIND@)          :: beta, x(:)
@@ -511,8 +505,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_free(x, info)
-      use psi_serial_mod
-      use psb_realloc_mod
       class(psb_@X@_vect_type), intent(inout) :: x
       integer(psb_ipk_), intent(out)        :: info
     end subroutine @X@_vect_free
@@ -520,7 +512,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_ins_a(n, irl, val, x, maxr, info)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)         :: n, maxr
       integer(psb_ipk_), intent(in)         :: irl(:)
       @TYPE@(@FKIND@), intent(in)            :: val(:)
@@ -531,7 +522,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_ins_v(n, irl, val, x, maxr, info)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)         :: n, maxr
       class(psb_i_vect_type), intent(inout) :: irl
       class(psb_@X@_vect_type), intent(inout) :: val
@@ -637,7 +627,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_axpby_v(m, alpha, x, beta, y, info)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)         :: m
       class(psb_@X@_vect_type), intent(inout) :: x
       class(psb_@X@_vect_type), intent(inout) :: y
@@ -648,7 +637,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_axpby_v2(m, alpha, x, beta, y, z, info)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)         :: m
       class(psb_@X@_vect_type), intent(inout) :: x
       class(psb_@X@_vect_type), intent(inout) :: y
@@ -660,7 +648,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_axpby_a(m, alpha, x, beta, y, info)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)         :: m
       @TYPE@(@FKIND@), intent(in)            :: x(:)
       class(psb_@X@_vect_type), intent(inout) :: y
@@ -671,7 +658,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_axpby_a2(m, alpha, x, beta, y, z, info)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)         :: m
       @TYPE@(@FKIND@), intent(in)            :: x(:)
       @TYPE@(@FKIND@), intent(in)            :: y(:)
@@ -683,7 +669,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_upd_xyz(m, alpha, beta, gamma, delta, x, y, z, info)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)         :: m
       @TYPE@(@FKIND@), intent(in)            :: alpha, beta, gamma, delta
       class(psb_@X@_vect_type), intent(inout) :: x, y, z
@@ -693,7 +678,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_xyzw(m, a, b, c, d, e, f, x, y, z, w, info)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)         :: m
       @TYPE@(@FKIND@), intent(in)            :: a, b, c, d, e, f
       class(psb_@X@_vect_type), intent(inout) :: x, y, z, w
@@ -703,7 +687,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_mlt_v(x, y, info)
-      use psi_serial_mod
       class(psb_@X@_vect_type), intent(inout) :: x, y
       integer(psb_ipk_), intent(out)        :: info
     end subroutine @X@_vect_mlt_v
@@ -711,7 +694,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_mlt_a(x, y, info)
-      use psi_serial_mod
       @TYPE@(@FKIND@), intent(in)            :: x(:)
       class(psb_@X@_vect_type), intent(inout) :: y
       integer(psb_ipk_), intent(out)       :: info
@@ -720,7 +702,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_mlt_a_2(alpha, x, y, beta, z, info)
-      use psi_serial_mod
       @TYPE@(@FKIND@), intent(in)            :: alpha, beta
       @TYPE@(@FKIND@), intent(in)            :: x(:), y(:)
       class(psb_@X@_vect_type), intent(inout) :: z
@@ -730,7 +711,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_mlt_v_2(alpha, x, y, beta, z, info, conjgx, conjgy)
-      use psi_serial_mod
       @TYPE@(@FKIND@), intent(in)            :: alpha, beta
       class(psb_@X@_vect_type), intent(inout) :: x, y, z
       integer(psb_ipk_), intent(out)       :: info
@@ -740,7 +720,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_mlt_av(alpha, x, y, beta, z, info)
-      use psi_serial_mod
       @TYPE@(@FKIND@), intent(in)            :: alpha, beta
       @TYPE@(@FKIND@), intent(in)            :: x(:)
       class(psb_@X@_vect_type), intent(inout) :: y, z
@@ -750,7 +729,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_mlt_va(alpha, x, y, beta, z, info)
-      use psi_serial_mod
       @TYPE@(@FKIND@), intent(in)            :: alpha, beta
       class(psb_@X@_vect_type), intent(inout) :: x
       @TYPE@(@FKIND@), intent(in)            :: y(:)
@@ -761,7 +739,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_div_v(x, y, info)
-      use psi_serial_mod
       class(psb_@X@_vect_type), intent(inout) :: x, y
       integer(psb_ipk_), intent(out)        :: info
     end subroutine @X@_vect_div_v
@@ -769,7 +746,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_div_v2( x, y, z, info)
-      use psi_serial_mod
       class(psb_@X@_vect_type), intent(inout) :: x, y, z
       integer(psb_ipk_), intent(out)        :: info
     end subroutine @X@_vect_div_v2
@@ -777,7 +753,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_div_v_check(x, y, info, flag)
-      use psi_serial_mod
       class(psb_@X@_vect_type), intent(inout) :: x, y
       integer(psb_ipk_), intent(out)        :: info
       logical, intent(in)                   :: flag
@@ -786,7 +761,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_div_v2_check(x, y, z, info, flag)
-      use psi_serial_mod
       class(psb_@X@_vect_type), intent(inout) :: x, y, z
       integer(psb_ipk_), intent(out)        :: info
       logical, intent(in)                   :: flag
@@ -795,7 +769,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_div_a2(x, y, z, info)
-      use psi_serial_mod
       @TYPE@(@FKIND@), intent(in)            :: x(:), y(:)
       class(psb_@X@_vect_type), intent(inout) :: z
       integer(psb_ipk_), intent(out)        :: info
@@ -804,7 +777,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_div_a2_check(x, y, z, info, flag)
-      use psi_serial_mod
       @TYPE@(@FKIND@), intent(in)           :: x(:), y(:)
       class(psb_@X@_vect_type), intent(inout) :: z
       integer(psb_ipk_), intent(out)        :: info
@@ -814,7 +786,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_inv_v(x, y, info)
-      use psi_serial_mod
       class(psb_@X@_vect_type), intent(inout) :: x
       class(psb_@X@_vect_type), intent(inout) :: y
       integer(psb_ipk_), intent(out)        :: info
@@ -823,7 +794,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_inv_v_check(x, y, info, flag)
-      use psi_serial_mod
       class(psb_@X@_vect_type), intent(inout) :: x, y
       integer(psb_ipk_), intent(out)        :: info
       logical, intent(in)                   :: flag
@@ -832,7 +802,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_inv_a2(x, y, info)
-      use psi_serial_mod
       @TYPE@(@FKIND@), intent(inout)         :: x(:)
       class(psb_@X@_vect_type), intent(inout) :: y
       integer(psb_ipk_), intent(out)        :: info
@@ -841,7 +810,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_inv_a2_check(x, y, info, flag)
-      use psi_serial_mod
       @TYPE@(@FKIND@), intent(inout)         :: x(:)
       class(psb_@X@_vect_type), intent(inout) :: y
       integer(psb_ipk_), intent(out)        :: info
@@ -851,7 +819,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_acmp_a2(x, c, z, info)
-      use psi_serial_mod
       @TYPE@(@FKIND@), intent(inout)         :: x(:)
       @RTYPE@(@FKIND@), intent(in)            :: c
       class(psb_@X@_vect_type), intent(inout) :: z
@@ -861,7 +828,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_acmp_v2(x, c, z, info)
-      use psi_serial_mod
       @RTYPE@(@FKIND@), intent(in)            :: c
       class(psb_@X@_vect_type), intent(inout) :: x
       class(psb_@X@_vect_type), intent(inout) :: z
@@ -871,7 +837,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_scal(alpha, x)
-      use psi_serial_mod
       @TYPE@(@FKIND@), intent(in)            :: alpha
       class(psb_@X@_vect_type), intent(inout) :: x
     end subroutine @X@_vect_scal
@@ -899,7 +864,6 @@ module psb_@X@_vect_mod
 
   interface 
     module function @X@_vect_nrm2_weight(n, x, w, aux) result(res)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)         :: n
       class(psb_@X@_vect_type), intent(inout) :: x
       class(psb_@X@_vect_type), intent(inout) :: w
@@ -910,7 +874,6 @@ module psb_@X@_vect_mod
   
   interface 
     module function @X@_vect_nrm2_weight_mask(n, x, w, id, info, aux) result(res)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)         :: n
       class(psb_@X@_vect_type), intent(inout) :: x
       class(psb_@X@_vect_type), intent(inout) :: w, id
@@ -951,7 +914,6 @@ module psb_@X@_vect_mod
   @NOTCPLXS@
   interface 
     module subroutine @X@_vect_mask_a(c, x, m, t, info)
-      use psi_serial_mod
       @RTYPE@(@FKIND@), intent(inout)        :: c(:)
       @RTYPE@(@FKIND@), intent(inout)        :: x(:)
       class(psb_@X@_vect_type), intent(inout) :: m
@@ -962,7 +924,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_mask_v(c, x, m, t, info)
-      use psi_serial_mod
       class(psb_@X@_vect_type), intent(inout) :: c
       class(psb_@X@_vect_type), intent(inout) :: x
       class(psb_@X@_vect_type), intent(inout) :: m
@@ -973,7 +934,6 @@ module psb_@X@_vect_mod
 
   interface 
     module function @X@_vect_minquotient_v(x, y, info) result(z)
-      use psi_serial_mod
       class(psb_@X@_vect_type), intent(inout) :: x
       class(psb_@X@_vect_type), intent(inout) :: y
       integer(psb_ipk_), intent(out)        :: info
@@ -983,7 +943,6 @@ module psb_@X@_vect_mod
 
   interface 
     module function @X@_vect_minquotient_a2(x, y, info) result(z)
-      use psi_serial_mod
       class(psb_@X@_vect_type), intent(inout) :: x
       @TYPE@(@FKIND@), intent(inout)         :: y(:)
       integer(psb_ipk_), intent(out)       :: info
@@ -996,7 +955,6 @@ module psb_@X@_vect_mod
   @NOTINTS@
   interface 
     module subroutine @X@_vect_addconst_a2(x, b, z, info)
-      use psi_serial_mod
       @TYPE@(@FKIND@), intent(inout)         :: x(:)
       @RTYPE@(@FKIND@), intent(in)           :: b
       class(psb_@X@_vect_type), intent(inout) :: z
@@ -1006,7 +964,6 @@ module psb_@X@_vect_mod
 
   interface 
     module subroutine @X@_vect_addconst_v2(x, b, z, info)
-      use psi_serial_mod
       class(psb_@X@_vect_type), intent(inout) :: x
       @RTYPE@(@FKIND@), intent(in)           :: b
       class(psb_@X@_vect_type), intent(inout) :: z
@@ -1036,9 +993,11 @@ end module psb_@X@_vect_mod
 
 
 module psb_@X@_multivect_mod
+  use psb_realloc_mod
   use psb_@X@_base_multivect_mod
   use psb_const_mod
   use psb_i_vect_mod
+  use psb_@X@_vect_mod
 
   !private
   type psb_@X@_multivect_type
@@ -1328,15 +1287,12 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_zero(x)
-      use psi_serial_mod
       class(psb_@X@_multivect_type), intent(inout)  :: x
     end subroutine @X@_mvect_zero
   end interface
 
   interface 
     module subroutine @X@_mvect_asb(m, n, x, info)
-      use psi_serial_mod
-      use psb_realloc_mod
       integer(psb_ipk_), intent(in)               :: m, n
       class(psb_@X@_multivect_type), intent(inout)  :: x
       integer(psb_ipk_), intent(out)              :: info
@@ -1351,7 +1307,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_gthab(n, idx, alpha, x, beta, y)
-      use psi_serial_mod
       integer(psb_mpk_)           :: n
       integer(psb_ipk_)           :: idx(:)
       @TYPE@(@FKIND@)              :: alpha, beta, y(:)
@@ -1361,7 +1316,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_gthzv(n, idx, x, y)
-      use psi_serial_mod
       integer(psb_mpk_)           :: n
       integer(psb_ipk_)           :: idx(:)
       @TYPE@(@FKIND@)              :: y(:)
@@ -1371,7 +1325,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_gthzv_x(i, n, idx, x, y)
-      use psi_serial_mod
       integer(psb_ipk_)           :: i
       integer(psb_mpk_)           :: n
       class(psb_i_base_vect_type) :: idx
@@ -1382,7 +1335,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_sctb(n, idx, x, beta, y)
-      use psi_serial_mod
       integer(psb_mpk_)           :: n
       integer(psb_ipk_)           :: idx(:)
       @TYPE@(@FKIND@)              :: beta, x(:)
@@ -1392,7 +1344,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_sctb_x(i, n, idx, x, beta, y)
-      use psi_serial_mod
       integer(psb_ipk_)           :: i
       integer(psb_mpk_)           :: n
       class(psb_i_base_vect_type) :: idx
@@ -1403,8 +1354,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_free(x, info)
-      use psi_serial_mod
-      use psb_realloc_mod
       class(psb_@X@_multivect_type), intent(inout)  :: x
       integer(psb_ipk_), intent(out)              :: info
     end subroutine @X@_mvect_free
@@ -1412,7 +1361,6 @@ module psb_@X@_multivect_mod
     
   interface 
     module subroutine @X@_mvect_ins(n, irl, val, x, maxr, info)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)               :: n, maxr
       integer(psb_ipk_), intent(in)               :: irl(:)
       @TYPE@(@FKIND@), intent(in)                  :: val(:, :)
@@ -1431,8 +1379,6 @@ module psb_@X@_multivect_mod
   @NOTINTS@
   interface 
     module subroutine @X@_mvect_extract_col(m, alpha, x, idx_x, beta, y, info)
-      use psi_serial_mod
-      use psb_@X@_vect_mod
       integer(psb_ipk_), intent(in)               :: m, idx_x
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_multivect_type), intent(inout)  :: x
@@ -1443,8 +1389,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_axpby_v_idxs(m, alpha, x, beta, y, idx_y, info)
-      use psi_serial_mod
-      use psb_@X@_vect_mod
       integer(psb_ipk_), intent(in)               :: m, idx_y
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_vect_type), intent(inout)       :: x
@@ -1455,8 +1399,6 @@ module psb_@X@_multivect_mod
     
   interface 
     module subroutine @X@_mvect_axpby_v_full(m, alpha, x, beta, y, info)
-      use psi_serial_mod
-      use psb_@X@_vect_mod
       integer(psb_ipk_), intent(in)               :: m
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_vect_type), intent(inout)       :: x
@@ -1467,7 +1409,6 @@ module psb_@X@_multivect_mod
     
   interface 
     module subroutine @X@_mvect_axpby_m_idxs(m, alpha, x, idx_x, beta, y, idx_y, info)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)               :: m, idx_x, idx_y
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_multivect_type), intent(inout)  :: x, y
@@ -1477,7 +1418,6 @@ module psb_@X@_multivect_mod
     
   interface 
     module subroutine @X@_mvect_axpby_m_full(m, alpha, x, beta, y, info)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)               :: m
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_multivect_type), intent(inout)  :: x, y
@@ -1487,7 +1427,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_axpby_m_full_out(m, alpha, x, beta, y, z, info)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)               :: m
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_multivect_type), intent(inout)  :: x, y, z
@@ -1497,8 +1436,6 @@ module psb_@X@_multivect_mod
     
   interface 
     module subroutine @X@_mvect_axpbycz_vv(m, alpha, x, beta, y, gamma, z, idx_z, info)
-      use psi_serial_mod
-      use psb_@X@_vect_mod
       integer(psb_ipk_), intent(in)               :: m, idx_z
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta, gamma
       class(psb_@X@_vect_type), intent(inout)       :: x, y
@@ -1509,8 +1446,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_axpbycz_mv(m, alpha, x, beta, y, idx_y, gamma, z, idx_z, info)
-      use psi_serial_mod
-      use psb_@X@_vect_mod
       integer(psb_ipk_), intent(in)               :: m, idx_y, idx_z
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta, gamma
       class(psb_@X@_vect_type), intent(inout)       :: x
@@ -1521,7 +1456,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_axpbycz_mm_idxs(m, alpha, x, idx_x, beta, y, idx_y, gamma, z, idx_z, info)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)               :: m, idx_x, idx_y, idx_z
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta, gamma
       class(psb_@X@_multivect_type), intent(inout)  :: x, y, z
@@ -1531,7 +1465,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_axpbycz_mm_full(m, alpha, x, beta, y, gamma, z, info)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)               :: m
       class(psb_@X@_multivect_type), intent(inout)  :: x, y, z
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta, gamma
@@ -1541,7 +1474,6 @@ module psb_@X@_multivect_mod
     
   interface 
     module subroutine @X@_mvect_axpbycz_mm_out(m, alpha, x, idx_x, beta, y, idx_y, gamma, z, idx_z, w, idx_w, info)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)               :: m, idx_x, idx_y, idx_z, idx_w
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta, gamma
       class(psb_@X@_multivect_type), intent(inout)  :: x, y, z, w
@@ -1551,8 +1483,6 @@ module psb_@X@_multivect_mod
     
   interface 
     module subroutine @X@_mvect_colspan1D(m, x, coeff, y, info, upd_flag)
-      use psi_serial_mod
-      use psb_@X@_vect_mod
       integer(psb_ipk_), intent(in)               :: m
       class(psb_@X@_multivect_type), intent(inout)  :: x
       @TYPE@(@FKIND@), intent(in)                  :: coeff(:)
@@ -1564,7 +1494,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_colspan2D(m, x, coeff, y, info, upd_flag)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)               :: m
       class(psb_@X@_multivect_type), intent(inout)  :: x, y
       @TYPE@(@FKIND@), intent(in)                  :: coeff(:, :)
@@ -1584,7 +1513,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_dot_mv(m, x, y, res, info)
-      use psb_@X@_vect_mod
       integer(psb_ipk_), intent(in)               :: m
       class(psb_@X@_multivect_type), intent(inout)  :: x
       class(psb_@X@_vect_type), intent(inout)       :: y
@@ -1595,8 +1523,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_mlt_v_full(m, alpha, x, y, beta, info, conjgx, conjgy)
-      use psi_serial_mod
-      use psb_@X@_vect_mod
       integer(psb_ipk_), intent(in)               :: m
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_vect_type), intent(inout)       :: x
@@ -1608,8 +1534,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_mlt_v_idxs(m, alpha, x, y, idx_y, beta, info, conjgx, conjgy)
-      use psi_serial_mod
-      use psb_@X@_vect_mod
       integer(psb_ipk_), intent(in)               :: m
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_vect_type), intent(inout)       :: x
@@ -1622,7 +1546,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_mlt_m_full(m, alpha, x, y, beta, info, conjgx, conjgy)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)               :: m
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_multivect_type), intent(inout)  :: x, y
@@ -1633,7 +1556,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_mlt_m_idxs(m, alpha, x, idx_x, y, idx_y, beta, info, conjgx, conjgy)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)               :: m
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_multivect_type), intent(inout)  :: x, y
@@ -1645,8 +1567,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_mlt_vv_full_out(m, alpha, x, y, beta, z, info, conjgx, conjgy)
-      use psi_serial_mod
-      use psb_@X@_vect_mod
       integer(psb_ipk_), intent(in)               :: m
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_vect_type), intent(inout)       :: x, y
@@ -1658,8 +1578,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_mlt_vv_idxs_out(m, alpha, x, y, beta, z, idx_z, info, conjgx, conjgy)
-      use psi_serial_mod
-      use psb_@X@_vect_mod
       integer(psb_ipk_), intent(in)               :: m
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_vect_type), intent(inout)       :: x, y
@@ -1672,8 +1590,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_mlt_vm_full_out(m, alpha, x, y, beta, z, info, conjgx, conjgy)
-      use psi_serial_mod
-      use psb_@X@_vect_mod
       integer(psb_ipk_), intent(in)               :: m
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_vect_type), intent(inout)       :: x
@@ -1685,8 +1601,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_mlt_vm_idxs_out(m, alpha, x, y, idx_y, beta, z, idx_z, info, conjgx, conjgy)
-      use psi_serial_mod
-      use psb_@X@_vect_mod
       integer(psb_ipk_), intent(in)               :: m
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_vect_type), intent(inout)       :: x
@@ -1699,7 +1613,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_mlt_mm_full_out(m, alpha, x, y, beta, z, info, conjgx, conjgy)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)               :: m
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_multivect_type), intent(inout)  :: x, y, z
@@ -1710,7 +1623,6 @@ module psb_@X@_multivect_mod
 
   interface 
     module subroutine @X@_mvect_mlt_mm_idxs_out(m, alpha, x, idx_x, y, idx_y, beta, z, idx_z, info, conjgx, conjgy)
-      use psi_serial_mod
       integer(psb_ipk_), intent(in)               :: m
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_multivect_type), intent(inout)  :: x, y, z
@@ -1722,8 +1634,6 @@ module psb_@X@_multivect_mod
     
   interface 
     module subroutine @X@_mvect_mlt_vm_ext(m, alpha, x, y, idx_y, beta, z, info, conjgx, conjgy)
-      use psi_serial_mod
-      use psb_@X@_vect_mod
       integer(psb_ipk_), intent(in)               :: m
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_vect_type), intent(inout)       :: x, z
@@ -1736,8 +1646,6 @@ module psb_@X@_multivect_mod
     
   interface 
     module subroutine @X@_mvect_mlt_mm_ext(m, alpha, x, idx_x, y, idx_y, beta, z, info, conjgx, conjgy)
-      use psi_serial_mod
-      use psb_@X@_vect_mod
       integer(psb_ipk_), intent(in)               :: m
       @TYPE@(@FKIND@), intent(in)                  :: alpha, beta
       class(psb_@X@_multivect_type), intent(inout)  :: x, y
@@ -1767,7 +1675,6 @@ module psb_@X@_multivect_mod
 
   !!$  interface 
   !!$    module subroutine @X@_mvect_scal(alpha, x)
-  !!$      use psi_serial_mod
   !!$      implicit none
   !!$      @TYPE@(@FKIND@), intent(in)                 :: alpha
   !!$      class(psb_@X@_multivect_type), intent(inout) :: x
