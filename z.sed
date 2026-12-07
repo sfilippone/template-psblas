@@ -7,6 +7,7 @@ s/@CONJG@/conjg/g
 s/@TYPE@/complex/g
 s/@RTYPE@/real/g
 s/@FKIND@/psb_dpk_/g
+s/@XKIND@/dpk/g
 s/@IXKIND@/psb_ipk_/g	
 s/@LXKIND@/psb_lpk_/g	
 s/@RT@/d/g
@@ -38,6 +39,7 @@ s/@SCAL@/zscal/g
 
 
 s/@MPI_TYPE@/psb_mpi_c_dpk_/g
+s/@RMPI_TYPE@/psb_mpi_r_dpk_/g
 s/@PSB_TAG@/psb_dcomplex_tag/g
 s/@PSB_SWAP_TAG@/psb_dcomplex_swap_tag/g
 
@@ -46,3 +48,10 @@ s/@CTYPE@/DoubleComplex/g
 s/@FLAG_COMPLEX@/Complex/g
 s/@FCKIND@/c_double_complex/g
 s/@FRCKIND@/c_double/g
+
+s/@PSB_C_T@/PSB_C_Z/g
+s/@psb_c_t_t@/psb_c_z_t/g
+s/@psb_rt_t@/psb_c_d_t/g
+s/@psb_c_t@/psb_c_z/g
+s/@tvector@/zvector/gi
+s/@tspmat@/zspmat/gi
