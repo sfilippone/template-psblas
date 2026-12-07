@@ -1352,7 +1352,7 @@ end subroutine psb_@X@axpby_vect_out
 !
 subroutine psb_@X@axpby(alpha, x, beta, y, desc_a, info, n, jx, jy)
   use psb_base_mod, psb_protect_name => psb_@X@axpby
-  use psi_d_serial_mod
+  use psi_@X@_serial_mod
   implicit none
   @TYPE@(@FKIND@), intent(in)      :: alpha, beta
   @TYPE@(@FKIND@), intent(in)      :: x(:, :)
