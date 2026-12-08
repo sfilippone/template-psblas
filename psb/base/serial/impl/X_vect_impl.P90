@@ -803,6 +803,20 @@ contains
     
   end subroutine @X@_vect_upd_xyz
 
+  module subroutine @X@_vect_add_scaled_sum(m, d, x, w, y, info)
+    implicit none
+    integer(psb_ipk_), intent(in)         :: m
+    class(psb_@X@_vect_type), intent(inout) :: d, x, w, y
+    integer(psb_ipk_), intent(out)        :: info
+
+    info = psb_success_
+    if(allocated(y%v) .and. allocated(d%v) .and. allocated(x%v) .and. allocated(w%v)) then
+      call y%v%add_scaled_sum(m, d%v, x%v, w%v, info)
+    else
+      info = psb_err_invalid_vect_state_
+    end if
+  end subroutine @X@_vect_add_scaled_sum
+
   module subroutine @X@_vect_xyzw(m,a,b,c,d,e,f,x, y, z, w, info)
     implicit none
     integer(psb_ipk_), intent(in)            :: m

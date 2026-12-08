@@ -218,6 +218,7 @@ module psb_@X@_base_vect_mod
     ! to handle multiple requirements from preconditioners
     !
     procedure, pass(y) :: mlt_v    => @X@_base_mlt_v
+    procedure, pass(y) :: add_scaled_sum => @X@_base_add_scaled_sum
     procedure, pass(y) :: mlt_a    => @X@_base_mlt_a
     procedure, pass(z) :: mlt_a_2  => @X@_base_mlt_a_2
     procedure, pass(z) :: mlt_v_2  => @X@_base_mlt_v_2
@@ -1087,6 +1088,25 @@ module psb_@X@_base_vect_mod
       @TYPE@(@FKIND@), intent (in)       :: alpha, beta, gamma, delta
       integer(psb_ipk_), intent(out)              :: info
     end subroutine @X@_base_upd_xyz
+  end interface
+
+  !
+  !> Function  base_add_scaled_sum
+  !! \memberof  psb_@X@_base_vect_type
+  !! \brief ADD_SCALED_SUM y = y + d*(x + w), entrywise in one pass, for instance a
+  !!        Jacobi sweep y = y + D^-1 (b - A y) with w = -A y and d = D^-1
+  !! \param m    Number of entries to be considered
+  !! \param d    The class(base_vect) with the entrywise factors
+  !! \param x    The class(base_vect) to be added
+  !! \param w    The class(base_vect) to be added
+  !! \param info return code
+  !!
+  interface
+    module subroutine @X@_base_add_scaled_sum(m, d, x, w, y, info)
+      integer(psb_ipk_), intent(in)               :: m
+      class(psb_@X@_base_vect_type), intent(inout)  :: d, x, w, y
+      integer(psb_ipk_), intent(out)              :: info
+    end subroutine @X@_base_add_scaled_sum
   end interface
 
   interface

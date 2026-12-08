@@ -131,6 +131,7 @@ module psb_@X@_vect_mod
     procedure, pass(z) :: axpby_a2  => @X@_vect_axpby_a2
     generic, public    :: axpby    => axpby_v, axpby_a, axpby_v2, axpby_a2
     procedure, pass(z) :: upd_xyz  => @X@_vect_upd_xyz
+    procedure, pass(y) :: add_scaled_sum => @X@_vect_add_scaled_sum
     procedure, pass(z) :: xyzw     => @X@_vect_xyzw
     procedure, pass(y) :: mlt_v    => @X@_vect_mlt_v
     procedure, pass(y) :: mlt_a    => @X@_vect_mlt_a
@@ -690,6 +691,15 @@ module psb_@X@_vect_mod
       @TYPE@(@FKIND@), intent (in)     :: alpha, beta, gamma, delta
       integer(psb_ipk_), intent(out)   :: info
     end subroutine @X@_vect_upd_xyz
+  end interface
+
+  ! y = y + d*(x + w), entrywise
+  interface
+    module subroutine @X@_vect_add_scaled_sum(m, d, x, w, y, info)
+      integer(psb_ipk_), intent(in)         :: m
+      class(psb_@X@_vect_type), intent(inout) :: d, x, w, y
+      integer(psb_ipk_), intent(out)        :: info
+    end subroutine @X@_vect_add_scaled_sum
   end interface
 
   interface 
