@@ -71,7 +71,7 @@ subroutine psb_@X@_cuda_mv_elg_to_coo(a,b,info)
     end do
     ! Second: copy the column indices.
     call psb_realloc(nr,a%idiag,info) 
-    gpu_parms = FgetEllDeviceParams(nr,nzm,nza,nc,spgpu_type_double,1)
+    gpu_parms = FgetEllDeviceParams(nr,nzm,nza,nc,@SPGPU_TYPE@,1)
     ld  = gpu_parms%pitch
     nzm = gpu_parms%maxRowSize
 
