@@ -412,6 +412,7 @@ subroutine psb_@X@dot_mvect(x, y, xty, desc_a, info, global)
 
   integer(psb_ipk_)           :: ovrlap_size, outm, outn
   @TYPE@(@FKIND@), allocatable :: ovrlap_xval(:), ovrlap_yval(:)
+  @TYPE@(@FKIND@)             :: ovrlap_factor
 
   name = 'psb_@X@dot_mvect'
   xty = @XZERO@
@@ -497,7 +498,14 @@ subroutine psb_@X@dot_mvect(x, y, xty, desc_a, info, global)
         ndm = desc_a%ovrlap_elem(i, 2)  
         ovrlap_xval = @CONJG@(x%v%v(idx, :))
         ovrlap_yval = y%v%v(idx, :)
-        call @X@ger(outm, outn, real(1-ndm)/real(ndm), ovrlap_xval, 1, ovrlap_yval, 1, xty, outm)
+        ovrlap_factor = real(1-ndm, @FKIND@)/real(ndm, @FKIND@)
+@REALS@
+        call @X@ger(outm, outn, ovrlap_factor, ovrlap_xval, 1, ovrlap_yval, 1, xty, outm)
+@REALE@
+@CPLXS@
+        ! x is already conjugated, so the unconjugated rank one update is needed
+        call @X@geru(outm, outn, ovrlap_factor, ovrlap_xval, 1, ovrlap_yval, 1, xty, outm)
+@CPLXE@
       end do
 
       deallocate(ovrlap_xval, ovrlap_yval)
@@ -533,6 +541,7 @@ subroutine psb_@X@dot_mvect_vect(x, y, xty, desc_a, info, global)
 
   integer(psb_ipk_)           :: ovrlap_size, outm
   @TYPE@(@FKIND@), allocatable :: ovrlap_xval(:)
+  @TYPE@(@FKIND@)             :: ovrlap_factor
 
   name = 'psb_@X@dot_mvect_vect'
   xty = @XZERO@
@@ -620,7 +629,8 @@ subroutine psb_@X@dot_mvect_vect(x, y, xty, desc_a, info, global)
         idx = desc_a%ovrlap_elem(i, 1)
         ndm = desc_a%ovrlap_elem(i, 2)  
         ovrlap_xval = @CONJG@(x%v%v(idx, :))
-        call @X@axpy(outm, real(1-ndm)/real(ndm) * y%v%v(idx), ovrlap_xval, 1, xty, 1)
+        ovrlap_factor = real(1-ndm, @FKIND@)/real(ndm, @FKIND@) * y%v%v(idx)
+        call @X@axpy(outm, ovrlap_factor, ovrlap_xval, 1, xty, 1)
       end do
 
       deallocate(ovrlap_xval)
