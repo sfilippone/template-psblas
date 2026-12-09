@@ -13,6 +13,9 @@ psbSRC= X_cuda_csrg_mat_mod.P90 X_cuda_elg_mat_mod.P90 \
 
 cusSRC=X_cusparse_mod.P90
 
+# Only for the real and complex types, not for the integers
+fltSRC=X_cuda_sstep_mod.P90
+
 psbFSRC1=$(patsubst %.p90, %.f90, $(subst X, psb_$(ARITH), $(filter %.p90, $(psbSRC))))
 psbFSRC2=$(patsubst %.P90, %.F90, $(subst X, psb_$(ARITH), $(filter %.P90, $(psbSRC))))
 psbFSRC=$(psbFSRC1) $(psbFSRC2)
@@ -24,8 +27,11 @@ cusSRC2=$(patsubst %.P90, %.F90, $(subst X, $(ARITH), $(filter %.P90, $(cusSRC))
 cusFSRC=$(cusSRC2)
 cusOBJS2=$(cusSRC2:.F90=.o)
 
+fltFSRC=$(patsubst %.P90, %.F90, $(subst X, psb_$(ARITH), $(filter %.P90, $(fltSRC))))
+fltOBJS=$(fltFSRC:.F90=.o)
 
-FOBJS=$(psbFOBJS1) $(psbFOBJS2) $(cusOBJS2)
+
+FOBJS=$(psbFOBJS1) $(psbFOBJS2) $(cusOBJS2) $(fltOBJS)
 
 LIBMOD=
 # OBJS= $(SFOBJS) $(DFOBJS) $(CFOBJS) $(ZFOBJS)
@@ -73,7 +79,7 @@ dcompl:
 
 
 bsrc: $(psbFSRC)
-csrc: $(cusFSRC)
+csrc: $(cusFSRC) $(fltFSRC)
 
 lib: $(FOBJS)
 
@@ -86,6 +92,8 @@ $(psbFSRC1): psb_$(ARITH)%.f90 : X%.p90
 $(psbFSRC2): psb_$(ARITH)%.F90 : X%.P90 
 	sed -f $(TOP)/$(ARITH).sed $< >$@
 $(cusFSRC): $(ARITH)%.F90 : X%.P90
+	sed -f $(TOP)/$(ARITH).sed $< >$@
+$(fltFSRC): psb_$(ARITH)%.F90 : X%.P90
 	sed -f $(TOP)/$(ARITH).sed $< >$@
 
 clean: iclean
