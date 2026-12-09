@@ -1298,6 +1298,7 @@ contains
   !! \param z     The class(base_vect) to be added
   !! \param info   return code
   !!
+@INTS@
   module subroutine @X@_base_upd_xyz(m, alpha, beta, gamma, delta, x, y, z, info)
     implicit none
     integer(psb_ipk_), intent(in)               :: m
@@ -1313,6 +1314,7 @@ contains
     call z%set_host()
   end subroutine @X@_base_upd_xyz
 
+@INTE@
   !
   !> Function  base_add_scaled_sum
   !! \memberof  psb_@X@_base_vect_type
@@ -1341,7 +1343,24 @@ contains
     end do
     call y%set_host()
   end subroutine @X@_base_add_scaled_sum
+
+  module subroutine @X@_base_upd_xyz(m, alpha, beta, gamma, delta, x, y, z, info)
+    implicit none
+    integer(psb_ipk_), intent(in)               :: m
+    @TYPE@(@FKIND@), intent(in)                  :: alpha, beta, gamma, delta
+    class(psb_@X@_base_vect_type), intent(inout)  :: x, y, z
+    integer(psb_ipk_), intent(out)              :: info
+
+    if(x%is_dev() .and. (alpha /= @XZERO@)) call x%sync()
+    if(y%is_dev() .and. (beta  /= @XZERO@)) call y%sync()
+    if(z%is_dev() .and. (delta /= @XZERO@)) call z%sync()
+    call psi_upd_xyz(m, alpha, beta, gamma, delta, x%v, y%v, z%v, info)
+    call y%set_host()
+    call z%set_host()
+  end subroutine @X@_base_upd_xyz
+@INTS@
   
+@INTE@
 
   module subroutine @X@_base_xyzw(m, a, b, c, d, e, f, x, y, z, w, info)
     implicit none
@@ -3743,6 +3762,43 @@ contains
     call z%set_host()
   end subroutine @X@_base_mvect_mlt_vm_ext
 
+  module subroutine @X@_base_mvect_add_scaled_sum(m, d, x, idx_x, w, y, idx_y, info)
+    implicit none
+    integer(psb_ipk_), intent(in)                   :: m, idx_x, idx_y
+    class(psb_@X@_base_vect_type), intent(inout)      :: d, w
+    class(psb_@X@_base_multivect_type), intent(inout) :: x, y
+    integer(psb_ipk_), intent(out)                  :: info
+
+    integer(psb_ipk_) :: row
+
+    info = psb_success_
+    if((.not. allocated(d%v)) .or. (.not. allocated(w%v))) then
+      info = psb_err_invalid_vect_state_
+      return
+    end if
+    if((.not. allocated(x%v)) .or. (.not. allocated(y%v))) then
+      info = psb_err_invalid_mvect_state_
+      return
+    end if
+    if((idx_x < 1) .or. (idx_x > size(x%v, 2)) .or. (idx_y < 1) .or. (idx_y > size(y%v, 2))) then
+      info = psb_err_entry_out_of_bounds_
+      return
+    end if
+    if(d%is_dev()) call d%sync()
+    if(x%is_dev()) call x%sync()
+    if(w%is_dev()) call w%sync()
+    if(y%is_dev()) call y%sync()
+    if((size(d%v) < m) .or. (size(x%v, 1) < m) .or. (size(w%v) < m) .or. (size(y%v, 1) < m)) then
+      info = psb_err_internal_error_
+      call psb_errpush(info, '@X@_base_mvect_add_scaled_sum')
+      return
+    end if
+    do row = 1, m
+      y%v(row, idx_y) = y%v(row, idx_y) + d%v(row) * (x%v(row, idx_x) + w%v(row))
+    end do
+    call y%set_host()
+  end subroutine @X@_base_mvect_add_scaled_sum
+
   module subroutine @X@_base_mvect_mlt_mm_ext(m, alpha, x, idx_x, y, idx_y, beta, z, info, conjgx, conjgy)
     implicit none
     integer(psb_ipk_), intent(in)                   :: m
@@ -4220,4 +4276,74 @@ contains
   module subroutine @X@_base_mlv_device_wait()
     implicit none
   end subroutine @X@_base_mlv_device_wait
+@NOTINTS@
+
+  !
+  !> Function  base_mlv_dev_comm
+  !! \memberof  psb_@X@_base_multivect_type
+  !! \brief  Does the halo exchange of this multivector pass device buffers
+  !!         to MPI? Not in the base version, where MPI works on the host
+  !!         buffer COMBUF.
+  !!
+  module function @X@_base_mlv_dev_comm(x) result(res)
+    implicit none
+    class(psb_@X@_base_multivect_type), intent(in) :: x
+    logical :: res
+
+    res = .false.
+  end function @X@_base_mlv_dev_comm
+
+  !
+  !> Function  base_mlv_comm_buf_ptr
+  !! \memberof  psb_@X@_base_multivect_type
+  !! \brief  Address of the communication buffer used by the current
+  !!         exchange (layout of COMBUF), handed to MPI by psi_swapdata.
+  !!         The base version returns the host COMBUF.
+  !!
+  module function @X@_base_mlv_comm_buf_ptr(x) result(res)
+    use iso_c_binding, only : c_ptr, c_null_ptr, c_loc
+    implicit none
+    class(psb_@X@_base_multivect_type), intent(in), target :: x
+    type(c_ptr) :: res
+
+    res = c_null_ptr
+    if(allocated(x%combuf)) then
+      if(size(x%combuf) > 0) res = c_loc(x%combuf)
+    end if
+  end function @X@_base_mlv_comm_buf_ptr
+
+  !
+  !> subroutine  base_mlv_comm_buf_copy
+  !! \memberof  psb_@X@_base_multivect_type
+  !! \brief  Copy N entries of the communication buffer from position SRC
+  !!         to position DST (exchange of a process with itself).
+  !!
+  module subroutine @X@_base_mlv_comm_buf_copy(x, dst, src, n)
+    implicit none
+    class(psb_@X@_base_multivect_type), intent(inout) :: x
+    integer(psb_ipk_), intent(in)                    :: dst, src, n
+
+    if(n > 0) x%combuf(dst : dst+n-1) = x%combuf(src : src+n-1)
+  end subroutine @X@_base_mlv_comm_buf_copy
+
+  !
+  !> subroutine  base_mlv_dev_comm_begin / base_mlv_dev_comm_end
+  !! \memberof  psb_@X@_base_multivect_type
+  !! \brief  Bracket a halo exchange of N entries (called by psi_swapdata
+  !!         after new_buffer and after the final scatter). A device class
+  !!         may take a device communication buffer here, after which
+  !!         dev_comm() is true. The base version does nothing and the
+  !!         exchange uses the host buffers.
+  !!
+  module subroutine @X@_base_mlv_dev_comm_begin(x, n)
+    implicit none
+    class(psb_@X@_base_multivect_type), intent(inout) :: x
+    integer(psb_ipk_), intent(in)                    :: n
+  end subroutine @X@_base_mlv_dev_comm_begin
+
+  module subroutine @X@_base_mlv_dev_comm_end(x)
+    implicit none
+    class(psb_@X@_base_multivect_type), intent(inout) :: x
+  end subroutine @X@_base_mlv_dev_comm_end
+@NOTINTE@
 end submodule psb_@X@_base_multivect_impl

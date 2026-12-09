@@ -1074,6 +1074,7 @@ module psb_@X@_base_vect_mod
   !! \param z     The class(base_vect) to be added
   !! \param info   return code
   !!
+@INTS@
   interface
     module subroutine @X@_base_upd_xyz(m, alpha, beta, gamma, delta, x, y, z, info)
       integer(psb_ipk_), intent(in)               :: m
@@ -1083,6 +1084,7 @@ module psb_@X@_base_vect_mod
     end subroutine @X@_base_upd_xyz
   end interface
 
+@INTE@
   !
   !> Function  base_add_scaled_sum
   !! \memberof  psb_@X@_base_vect_type
@@ -1100,6 +1102,15 @@ module psb_@X@_base_vect_mod
       class(psb_@X@_base_vect_type), intent(inout)  :: d, x, w, y
       integer(psb_ipk_), intent(out)              :: info
     end subroutine @X@_base_add_scaled_sum
+  end interface
+  !
+  interface
+    module subroutine @X@_base_upd_xyz(m, alpha, beta, gamma, delta, x, y, z, info)
+      integer(psb_ipk_), intent(in)               :: m
+      @TYPE@(@FKIND@), intent(in)                  :: alpha, beta, gamma, delta
+      class(psb_@X@_base_vect_type), intent(inout)  :: x, y, z
+      integer(psb_ipk_), intent(out)              :: info
+    end subroutine @X@_base_upd_xyz
   end interface
 
   interface
@@ -1942,6 +1953,8 @@ module psb_@X@_base_multivect_mod
     ! Element wise multiplication operations with externel vector output
     procedure, pass(y) :: mlt_vm_e    => @X@_base_mvect_mlt_vm_ext
     procedure, pass(y) :: mlt_mm_e    => @X@_base_mvect_mlt_mm_ext
+    ! Column IDX_Y of Y plus D times the sum of column IDX_X of X and W
+    procedure, pass(y) :: add_scaled_sum => @X@_base_mvect_add_scaled_sum
     ! All procedures exported as mlt
     generic, public    :: mlt         => mlt_v_f, mlt_v_i, &
                                           mlt_m_f, mlt_m_i, &
@@ -1977,6 +1990,16 @@ module psb_@X@_base_multivect_mod
     procedure, pass(x) :: free_buffer  => @X@_base_mlv_free_buffer
     procedure, pass(x) :: new_comid    => @X@_base_mlv_new_comid
     procedure, pass(x) :: free_comid   => @X@_base_mlv_free_comid
+@NOTINTS@
+    !
+    ! Halo exchange on a device buffer (CUDA-aware MPI), as for the vectors
+    !
+    procedure, pass(x) :: dev_comm       => @X@_base_mlv_dev_comm
+    procedure, pass(x) :: comm_buf_ptr   => @X@_base_mlv_comm_buf_ptr
+    procedure, pass(x) :: comm_buf_copy  => @X@_base_mlv_comm_buf_copy
+    procedure, pass(x) :: dev_comm_begin => @X@_base_mlv_dev_comm_begin
+    procedure, pass(x) :: dev_comm_end   => @X@_base_mlv_dev_comm_end
+@NOTINTE@
 
     !
     ! Gather/scatter. These are needed for MPI interfacing.
@@ -2810,6 +2833,29 @@ module psb_@X@_base_multivect_mod
     end subroutine @X@_base_mvect_mlt_vm_ext
   end interface
 
+  !
+  !> Function  base_mvect_add_scaled_sum
+  !! \memberof  psb_@X@_base_multivect_type
+  !! \brief ADD_SCALED_SUM column idx_y of y plus d*(column idx_x of x + w), entrywise
+  !!        in one pass, for instance a Jacobi sweep on a column
+  !! \param m      Number of entries to be considered
+  !! \param d      The class(base_vect) with the entrywise factors
+  !! \param x      The class(base_multivect) with the column to be added
+  !! \param idx_x  The column of X
+  !! \param w      The class(base_vect) to be added
+  !! \param idx_y  The column of Y that is updated
+  !! \param info   return code
+  !!
+  interface
+    module subroutine @X@_base_mvect_add_scaled_sum(m, d, x, idx_x, w, y, idx_y, info)
+      implicit none
+      integer(psb_ipk_), intent(in)                   :: m, idx_x, idx_y
+      class(psb_@X@_base_vect_type), intent(inout)      :: d, w
+      class(psb_@X@_base_multivect_type), intent(inout) :: x, y
+      integer(psb_ipk_), intent(out)                  :: info
+    end subroutine @X@_base_mvect_add_scaled_sum
+  end interface
+
   interface
     module subroutine @X@_base_mvect_mlt_mm_ext(m, alpha, x, idx_x, y, idx_y, beta, z, info, conjgx, conjgy)
       implicit none
@@ -3150,4 +3196,46 @@ module psb_@X@_base_multivect_mod
     module subroutine @X@_base_mlv_device_wait()
     end subroutine @X@_base_mlv_device_wait
   end interface
+@NOTINTS@
+
+  !
+  ! Halo exchange directly on a device buffer (CUDA-aware MPI). The base
+  ! versions use the host COMBUF and are overridden by the device classes,
+  ! see the implementation.
+  !
+  interface
+    module function @X@_base_mlv_dev_comm(x) result(res)
+      class(psb_@X@_base_multivect_type), intent(in) :: x
+      logical :: res
+    end function @X@_base_mlv_dev_comm
+  end interface
+
+  interface
+    module function @X@_base_mlv_comm_buf_ptr(x) result(res)
+      use iso_c_binding, only : c_ptr
+      class(psb_@X@_base_multivect_type), intent(in), target :: x
+      type(c_ptr) :: res
+    end function @X@_base_mlv_comm_buf_ptr
+  end interface
+
+  interface
+    module subroutine @X@_base_mlv_comm_buf_copy(x, dst, src, n)
+      class(psb_@X@_base_multivect_type), intent(inout) :: x
+      integer(psb_ipk_), intent(in)                    :: dst, src, n
+    end subroutine @X@_base_mlv_comm_buf_copy
+  end interface
+
+  interface
+    module subroutine @X@_base_mlv_dev_comm_begin(x, n)
+      class(psb_@X@_base_multivect_type), intent(inout) :: x
+      integer(psb_ipk_), intent(in)                    :: n
+    end subroutine @X@_base_mlv_dev_comm_begin
+  end interface
+
+  interface
+    module subroutine @X@_base_mlv_dev_comm_end(x)
+      class(psb_@X@_base_multivect_type), intent(inout) :: x
+    end subroutine @X@_base_mlv_dev_comm_end
+  end interface
+@NOTINTE@
 end module psb_@X@_base_multivect_mod
