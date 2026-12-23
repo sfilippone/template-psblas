@@ -1608,7 +1608,7 @@ contains
     if(allocated(x%v)) call x%v%set_upd()
   end subroutine @X@_mvect_set_upd
 
-  function @X@_mvect_is_upd(x) result(res)
+  module function @X@_mvect_is_upd(x) result(res)
     class(psb_@X@_multivect_type), intent(inout)  :: x
     logical :: res
 
@@ -1622,7 +1622,7 @@ contains
     if(allocated(x%v)) call x%v%set_asb()
   end subroutine @X@_mvect_set_asb
 
-  function @X@_mvect_is_asb(x) result(res)
+  module function @X@_mvect_is_asb(x) result(res)
     class(psb_@X@_multivect_type), intent(inout)  :: x
     logical :: res
 
