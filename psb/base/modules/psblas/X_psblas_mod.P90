@@ -35,6 +35,19 @@ module psb_@X@_psblas_mod
   use psb_@X@_multivect_mod, only : psb_@X@_multivect_type
   use psb_@X@_mat_mod, only : psb_@X@spmat_type
 
+  interface psb_geqr
+    ! Thin Householder QR. On success x stores Q and the leading square block
+    ! of r stores the replicated R. The caller provides storage for r.
+    ! A numerically rank-deficient multivector returns psb_err_invalid_mvect_state_.
+    subroutine psb_@X@geqr(x, r, desc, info)
+      import :: psb_@X@_multivect_type, psb_desc_type, @FKIND@, psb_ipk_
+      type(psb_@X@_multivect_type), intent(inout) :: x
+      @TYPE@(@FKIND@), intent(inout) :: r(:,:)
+      type(psb_desc_type), intent(in) :: desc
+      integer(psb_ipk_), intent(out) :: info
+    end subroutine
+  end interface
+
   interface psb_gedot
     function psb_@X@dot_vect(x, y, desc_a,info, global) result(res)
       import :: psb_@X@_vect_type, psb_desc_type, @FKIND@, psb_ipk_
@@ -83,6 +96,15 @@ module psb_@X@_psblas_mod
       integer(psb_ipk_), intent(out)  :: info
       logical, intent(in), optional   :: global
     end subroutine psb_@X@mdots
+
+    ! Compute the distributed Gram product X^H Y for array multivectors.
+    ! Res has size(x,2) rows and size(y,2) columns.
+    subroutine psb_@X@dot_mvect_array(res, x, y, desc)
+      import :: psb_desc_type, @FKIND@
+      @TYPE@(@FKIND@), contiguous, intent(out) :: res(:,:)
+      @TYPE@(@FKIND@), contiguous, intent(in) :: x(:,:), y(:,:)
+      type(psb_desc_type), intent(in) :: desc
+    end subroutine psb_@X@dot_mvect_array
 
     ! mvect dot products now available only as subroutines. 
     ! Maybe worth to implemented them also as allocatable-output functions
@@ -520,6 +542,15 @@ module psb_@X@_psblas_mod
       integer(psb_ipk_), intent(out)  :: info
       logical, intent(in), optional :: global
     end subroutine psb_@X@nrm2vs
+
+    ! Distributed Frobenius norm of an array multivector.
+    subroutine psb_@X@nrm2_mvect_array(res, x, desc, global)
+      import :: psb_desc_type, @FKIND@
+      @RTYPE@(@FKIND@), intent(out) :: res
+      @TYPE@(@FKIND@), intent(in) :: x(:,:)
+      type(psb_desc_type), intent(in) :: desc
+      logical, intent(in), optional :: global
+    end subroutine psb_@X@nrm2_mvect_array
   end interface
 
   interface psb_spnrmi

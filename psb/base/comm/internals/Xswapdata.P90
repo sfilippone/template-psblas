@@ -585,7 +585,7 @@ contains
 @REALS@
 @DPKS@
           iret = psi_c_buf_irecv(cbuf, int(rcv_pt, c_int), int(n*nerv, c_int), &
-                                & int(psb_mpi_r_dpk_, c_int), int(psb_sizeof_dp, c_int), &
+                                & int(@MPI_TYPE@, c_int), int(@SIZET@, c_int), &
                                 & int(prcid(i), c_int), int(p2ptag, c_int), int(icomm, c_int), &
                                 & y%comid(i, 2))
 @DPKE@
@@ -651,12 +651,13 @@ contains
         nerv = idx%v(pnti + psb_n_elem_recv_)
         nesd = idx%v(pnti + nerv + psb_n_elem_send_)
 
+        iret = mpi_success
         if((nesd > 0) .and. (proc_to_comm /= me)) then 
 @NOTINTS@
 @REALS@
 @DPKS@
           iret = psi_c_buf_isend(cbuf, int(snd_pt, c_int), int(n*nesd, c_int), &
-                                & int(psb_mpi_r_dpk_, c_int), int(psb_sizeof_dp, c_int), &
+                                & int(@MPI_TYPE@, c_int), int(@SIZET@, c_int), &
                                 & int(prcid(i), c_int), int(p2ptag, c_int), int(icomm, c_int), &
                                 & y%comid(i, 1))
 @DPKE@

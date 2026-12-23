@@ -1006,6 +1006,9 @@ module psb_@X@_multivect_mod
       integer(psb_ipk_) :: remote_build = psb_matbld_noremote_
     @TYPE@(@FKIND@), allocatable :: rmtv(:, :)
   contains
+@NOTINTS@
+    procedure, pass(x) :: qr_factor_local => @X@_mvect_qr_factor_local
+@NOTINTE@
     procedure, pass(x) :: get_nrows => @X@_mvect_get_nrows
     procedure, pass(x) :: get_ncols => @X@_mvect_get_ncols
     procedure, pass(x) :: sizeof   => @X@_mvect_sizeof
@@ -1130,6 +1133,17 @@ module psb_@X@_multivect_mod
     !!$ procedure, pass(x) :: asum     => @X@_mvect_asum
     @NOTINTE@
   end type psb_@X@_multivect_type
+
+@NOTINTS@
+  interface
+    module subroutine @X@_mvect_qr_factor_local(x, rows, factor, tau, r, info)
+      class(psb_@X@_multivect_type), intent(inout) :: x
+      integer(psb_ipk_), intent(in) :: rows(:)
+      @TYPE@(@FKIND@), intent(out) :: factor(:,:), tau(:), r(:,:)
+      integer(psb_ipk_), intent(out) :: info
+    end subroutine
+  end interface
+@NOTINTE@
 
   public :: psb_@X@_multivect, psb_@X@_multivect_type, psb_@X@_base_multivect_type, &
           & psb_set_multivect_default, psb_get_multivect_default, psb_swap_multivect

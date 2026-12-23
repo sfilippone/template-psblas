@@ -1775,6 +1775,10 @@ module psb_@X@_base_multivect_mod
   private
   public  :: psb_@X@_base_multivect, psb_@X@_base_multivect_type
 
+@NOTINTS@
+  public :: psb_@X@_qr_factor, psb_@X@_qr_apply, psb_@X@_qr_check_rank
+@NOTINTE@
+
   type psb_@X@_base_multivect_type
     !> Values.
     @TYPE@(@FKIND@), allocatable     :: v(:, :)
@@ -1794,6 +1798,11 @@ module psb_@X@_base_multivect_mod
     integer(psb_ipk_), allocatable  :: iv(:)
 
   contains
+@NOTINTS@
+    procedure, pass(x) :: qr_factor_local => @X@_base_mlv_qr_factor_local
+    procedure, nopass :: has_device_qr => @X@_base_mlv_has_device_qr
+    procedure, pass(x) :: device_qr => @X@_base_mlv_device_qr
+@NOTINTE@
     !
     !  Constructors/allocators
     !
@@ -1990,6 +1999,47 @@ module psb_@X@_base_multivect_mod
     generic, public    :: sct      => sctb, sctbr2, sctb_x, sctb_buf
     procedure, pass(y) :: sctb_buf_col => @X@_base_mlv_sctb_buf_col
   end type psb_@X@_base_multivect_type
+
+@NOTINTS@
+  interface
+    module subroutine @X@_base_mlv_qr_factor_local(x, rows, factor, tau, r, info)
+      class(psb_@X@_base_multivect_type), intent(inout) :: x
+      integer(psb_ipk_), intent(in) :: rows(:)
+      @TYPE@(@FKIND@), intent(out) :: factor(:,:), tau(:), r(:,:)
+      integer(psb_ipk_), intent(out) :: info
+    end subroutine
+
+    module logical function @X@_base_mlv_has_device_qr()
+    end function
+
+    module subroutine @X@_base_mlv_device_qr(x, rows, r, desc, info)
+      class(psb_@X@_base_multivect_type), intent(inout) :: x
+      integer(psb_ipk_), intent(in) :: rows(:)
+      @TYPE@(@FKIND@), intent(inout) :: r(:,:)
+      ! The serial layer is built before the communication descriptor.
+      class(*), intent(in) :: desc
+      integer(psb_ipk_), intent(out) :: info
+    end subroutine
+
+    module subroutine psb_@X@_qr_factor(factor, tau, r, info)
+      @TYPE@(@FKIND@), contiguous, intent(inout) :: factor(:,:)
+      @TYPE@(@FKIND@), intent(out) :: tau(:), r(:,:)
+      integer(psb_ipk_), intent(out) :: info
+    end subroutine
+
+    module subroutine psb_@X@_qr_apply(factor, tau, x, info)
+      @TYPE@(@FKIND@), contiguous, intent(in) :: factor(:,:)
+      @TYPE@(@FKIND@), intent(in) :: tau(:)
+      @TYPE@(@FKIND@), contiguous, intent(inout) :: x(:,:)
+      integer(psb_ipk_), intent(out) :: info
+    end subroutine
+
+    module subroutine psb_@X@_qr_check_rank(r, info)
+      @TYPE@(@FKIND@), contiguous, intent(in) :: r(:,:)
+      integer(psb_ipk_), intent(out) :: info
+    end subroutine
+  end interface
+@NOTINTE@
 
   interface psb_@X@_base_multivect
     module procedure constructor, size_const
