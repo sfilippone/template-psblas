@@ -719,7 +719,7 @@ contains
 !!$  end function psb_c_@X@spprint
 
   @NOTINTS@
-  function psb_c_@X@getelem(xh,index,cdh) bind(c) result(res)
+  module function psb_c_@X@getelem(xh,index,cdh) bind(c) result(res)
     implicit none
 
     type(psb_c_@X@vector)      :: xh
