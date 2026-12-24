@@ -44,18 +44,19 @@
 !
 module psb_@X@mex_mod
   use psb_@X@krylov_mod, only : psb_@X@_polynomial_krylov_type, psb_@X@_polynomial_blockkrylov_type, &
-    psb_@X@_extended_krylov_type
+    psb_@X@_extended_krylov_type, psb_@X@_extended_blockkrylov_type
   use psb_base_mod, only : psb_ipk_, @FKIND@, psb_desc_type, psb_@X@spmat_type, &
     psb_@X@_vect_type, psb_@X@_multivect_type, @XONE@
   use psb_prec_mod, only : psb_@X@prec_type
   implicit none
   private
   public :: psb_gelyapunov, psb_@X@lyapunov, psb_@X@lyapunov_block
-  public :: psb_@X@lyapunov_extended
+  public :: psb_@X@lyapunov_extended, psb_@X@lyapunov_blockextended
   integer(psb_ipk_), parameter :: singular_projection = 1
 
   interface psb_gelyapunov
-    module procedure psb_@X@lyapunov, psb_@X@lyapunov_block, psb_@X@lyapunov_extended
+    module procedure psb_@X@lyapunov, psb_@X@lyapunov_block
+    module procedure psb_@X@lyapunov_extended, psb_@X@lyapunov_blockextended
   end interface
 
   interface
@@ -145,6 +146,39 @@ module psb_@X@mex_mod
       integer(psb_ipk_), optional, intent(in) :: inner_maxit, inner_restart
       character, optional, intent(in) :: trans
     end subroutine psb_@X@lyapunov_extended
+
+    ! Solve op(A)*X + X*op(A)^T = -C*C^T by extended block Krylov projection.
+    ! X = V*Y*V^T. With adjoint=.true., use conjugate transposes on the right.
+    ! trans selects op(A) independently as 'N' (default), 'T' or 'C'.
+    ! C is an assembled multivector with linearly independent columns.
+    ! Call collectively and keep A, desc, C and prec alive as for space%init.
+    ! Build prec for A. The inner solver and basis_tol options pass through to space%init.
+    ! maxit, iter and trace count block pairs, starting at one for the initial step.
+    ! Y has order space%size*space%bsize, including a single block at initial breakdown.
+    ! tol and err refer to the Frobenius residual relative to the full right-hand side.
+    ! info=0 indicates convergence. info=-1 returns the current approximation if
+    ! the step limit or basis breakdown stops expansion before convergence.
+    module subroutine psb_@X@lyapunov_blockextended(space, a, desc, c, prec, Y, maxit, tol, trace, issym, &
+        info, iter, err, adjoint, solver, inner_tol, inner_maxit, inner_restart, basis_tol, trans)
+      type(psb_@X@_extended_blockkrylov_type), intent(inout) :: space
+      type(psb_@X@spmat_type), pointer, intent(in) :: a
+      type(psb_desc_type), pointer, intent(in) :: desc
+      type(psb_@X@_multivect_type), pointer, intent(in) :: c
+      class(psb_@X@prec_type), pointer, intent(in) :: prec
+      @TYPE@(@FKIND@), allocatable, intent(out) :: Y(:,:)
+      integer(psb_ipk_), intent(in) :: maxit
+      @RTYPE@(@FKIND@), intent(in) :: tol
+      integer(psb_ipk_), optional, intent(in) :: trace
+      logical, optional, intent(in) :: issym
+      integer(psb_ipk_), intent(out) :: info
+      integer(psb_ipk_), optional, intent(out) :: iter
+      @RTYPE@(@FKIND@), optional, intent(out) :: err
+      logical, optional, intent(in) :: adjoint
+      character(*), optional, intent(in) :: solver
+      @RTYPE@(@FKIND@), optional, intent(in) :: inner_tol, basis_tol
+      integer(psb_ipk_), optional, intent(in) :: inner_maxit, inner_restart
+      character, optional, intent(in) :: trans
+    end subroutine psb_@X@lyapunov_blockextended
 
     ! rhs_factor occupies the leading rows of the projected right-hand side factor.
     module subroutine solve_projected(h, adjoint, rhs_factor, solution, info)
