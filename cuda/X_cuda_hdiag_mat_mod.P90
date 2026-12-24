@@ -46,7 +46,11 @@ module psb_@X@_cuda_hdiag_mat_mod
     procedure, pass(a) :: mvt_vm        => psb_@X@_cuda_hdiag_mvect_vm
     procedure, pass(a) :: mvt_mm_i      => psb_@X@_cuda_hdiag_mvect_mm_idxs
     procedure, pass(a) :: mvt_mm_f      => psb_@X@_cuda_hdiag_mvect_mm_full
-    ! procedure, pass(a) :: csmm          => psb_@X@_cuda_hdiag_csmm
+@NOTINTS@
+@REALS@
+    procedure, pass(a) :: csmm          => psb_@X@_cuda_hdiag_csmm
+@REALE@
+@NOTINTE@
     procedure, pass(a) :: csmv          => psb_@X@_cuda_hdiag_csmv
     ! procedure, pass(a) :: in_vect_sv    => psb_@X@_cuda_hdiag_inner_vect_sv
     ! procedure, pass(a) :: scals         => psb_@X@_cuda_hdiag_scals
@@ -220,19 +224,20 @@ module psb_@X@_cuda_hdiag_mat_mod
       integer(psb_ipk_), intent(out)                  :: info
       character, optional, intent(in) :: trans
     end subroutine psb_@X@_cuda_hdiag_csmv
+@NOTINTS@
+@REALS@
+    subroutine psb_@X@_cuda_hdiag_csmm(alpha, a, x, beta, y, info, trans)
+      import :: psb_@X@_cuda_hdiag_sparse_mat, @FKIND@, psb_ipk_
+      class(psb_@X@_cuda_hdiag_sparse_mat), intent(in) :: a
+      @TYPE@(@FKIND@), intent(in)              :: alpha, beta, x(:, :)
+      @TYPE@(@FKIND@), intent(inout)           :: y(:, :)
+      integer(psb_ipk_), intent(out)          :: info
+      character, optional, intent(in)         :: trans
+    end subroutine psb_@X@_cuda_hdiag_csmm
+@REALE@
+@NOTINTE@
   end interface
   
-  !!$ interface 
-  !!$   subroutine psb_@X@_cuda_hdiag_csmm(alpha, a, x, beta, y, info, trans) 
-  !!$     import :: psb_@X@_cuda_hdiag_sparse_mat, @FKIND@, psb_ipk_
-  !!$     class(psb_@X@_cuda_hdiag_sparse_mat), intent(in) :: a
-  !!$     @TYPE@(@FKIND@), intent(in)              :: alpha, beta, x(:, :)
-  !!$     @TYPE@(@FKIND@), intent(inout)           :: y(:, :)
-  !!$     integer(psb_ipk_), intent(out)          :: info
-  !!$     character, optional, intent(in)         :: trans
-  !!$   end subroutine psb_@X@_cuda_hdiag_csmm
-  !!$ end interface
-  !!$ 
   !!$ interface 
   !!$   subroutine psb_@X@_cuda_hdiag_scal(d, a, info, side) 
   !!$     import :: psb_@X@_cuda_hdiag_sparse_mat, @FKIND@, psb_ipk_

@@ -1967,8 +1967,6 @@ module psb_@X@_base_multivect_mod
     procedure, pass(x) :: new_comid    => @X@_base_mlv_new_comid
     procedure, pass(x) :: free_comid   => @X@_base_mlv_free_comid
 @NOTINTS@
-@REALS@
-@DPKS@
     !
     ! Halo exchange on a device buffer (CUDA-aware MPI), as for the vectors
     !
@@ -1977,8 +1975,6 @@ module psb_@X@_base_multivect_mod
     procedure, pass(x) :: comm_buf_copy  => @X@_base_mlv_comm_buf_copy
     procedure, pass(x) :: dev_comm_begin => @X@_base_mlv_dev_comm_begin
     procedure, pass(x) :: dev_comm_end   => @X@_base_mlv_dev_comm_end
-@DPKE@
-@REALE@
 @NOTINTE@
 
     !
@@ -2012,13 +2008,15 @@ module psb_@X@_base_multivect_mod
     module logical function @X@_base_mlv_has_device_qr()
     end function
 
-    module subroutine @X@_base_mlv_device_qr(x, rows, r, desc, info)
+    module subroutine @X@_base_mlv_device_qr(x, rows, r, desc, info, complete, left_rows)
       class(psb_@X@_base_multivect_type), intent(inout) :: x
       integer(psb_ipk_), intent(in) :: rows(:)
       @TYPE@(@FKIND@), intent(inout) :: r(:,:)
       ! The serial layer is built before the communication descriptor.
       class(*), intent(in) :: desc
       integer(psb_ipk_), intent(out) :: info
+      logical, intent(in) :: complete
+      integer(psb_ipk_), intent(in) :: left_rows(:)
     end subroutine
 
     module subroutine psb_@X@_qr_factor(factor, tau, r, info)
@@ -2034,9 +2032,10 @@ module psb_@X@_base_multivect_mod
       integer(psb_ipk_), intent(out) :: info
     end subroutine
 
-    module subroutine psb_@X@_qr_check_rank(r, info)
+    module subroutine psb_@X@_qr_check_rank(r, info, complete)
       @TYPE@(@FKIND@), contiguous, intent(in) :: r(:,:)
       integer(psb_ipk_), intent(out) :: info
+      logical, optional, intent(in) :: complete
     end subroutine
   end interface
 @NOTINTE@
@@ -3195,8 +3194,6 @@ module psb_@X@_base_multivect_mod
     end subroutine @X@_base_mlv_device_wait
   end interface
 @NOTINTS@
-@REALS@
-@DPKS@
 
   !
   ! Halo exchange directly on a device buffer (CUDA-aware MPI): base versions
@@ -3236,7 +3233,5 @@ module psb_@X@_base_multivect_mod
       class(psb_@X@_base_multivect_type), intent(inout) :: x
     end subroutine @X@_base_mlv_dev_comm_end
   end interface
-@DPKE@
-@REALE@
 @NOTINTE@
 end module psb_@X@_base_multivect_mod

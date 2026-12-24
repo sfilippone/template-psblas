@@ -80,6 +80,10 @@ X_cuda_hdiag_to_gpu.P90 \
 X_cuda_mv_hdiag_from_coo.P90 \
 X_cuda_dnsg_mat_impl.P90
 
+ifneq ($(filter s d,$(ARITH)),)
+SRC += X_cuda_hdiag_csmm.P90
+endif
+
 FSRC1=$(patsubst %.p90, %.f90, $(subst X, psb_$(ARITH), $(filter %.p90, $(SRC))))
 FSRC2=$(patsubst %.P90, %.F90, $(subst X, psb_$(ARITH), $(filter %.P90, $(SRC))))
 FSRC=$(FSRC1) $(FSRC2) 

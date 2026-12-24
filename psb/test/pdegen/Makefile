@@ -5,7 +5,7 @@ UTIL_MODS =
 
 MODULES=$(BASIC_MODS) $(UTIL_MODS)
 
-SRC=X_pde2d.P90 X_pde3d.P90
+SRC=X_pde2d.P90 X_pde3d.P90 X_pde2d_block.P90 X_pde3d_block.P90
 
 
 
